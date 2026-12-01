@@ -1,64 +1,83 @@
-# TMX Athletics — Software Engineering Case Study
+<div align="center">
 
-**Custom athlete testing and performance analytics web application**
+# TMX Athletics
 
-Paid client engagement · Independent software developer · 2026–present
+### Athlete Performance & Training Management Platform
 
-This repository is a public portfolio case study of my work developing a custom web application for TMX Athletics. The application addresses the practical challenge of managing athlete testing records, analyzing performance over time, and moving spreadsheet-based workflows into a structured software system.
+**Commercial software engineering case study**
 
-> **Portfolio showcase only.** The production application, proprietary source code, athlete records and client-specific implementation details are not distributed here. The diagrams and sample records below are illustrative, not extracts from the live system.
+[![Explore the live demo](https://img.shields.io/badge/EXPLORE_LIVE_DEMO-READ_ONLY-176B52?style=for-the-badge)](https://faketmx.up.railway.app/)
 
-## Project at a glance
+**[Live interactive demo](https://faketmx.up.railway.app/)** · [Engineering overview](#engineering-overview) · [Data integrity](#data-integrity-and-analysis)
 
-| | |
+Python · Flask · SQLite · JavaScript · HTML/CSS · Railway
+
+</div>
+
+> **Public portfolio demonstration:** The demo uses fictional athlete and testing records and displays a read-only notice. No sign-in is required to browse. The commercial application source code and real client data remain private. The demo may take a moment to load after inactivity.
+
+## Overview
+
+TMX Athletics is a paid client software development project focused on athlete testing, performance analysis and training workflows. As an independent developer, I translate requirements and client feedback into a structured web application that supports the management of athlete records, longitudinal testing and performance reporting.
+
+| Project | Details |
 | --- | --- |
 | Engagement | Paid independent software development |
-| Domain | Sports performance and athlete testing |
-| My role | Independent developer — requirements, implementation, data handling, testing and deployment support |
-| Core technologies | Python, Flask, SQLite, HTML, CSS, JavaScript |
-| Development and deployment | Git, GitHub, Railway |
-| Public repository | Documentation and illustrative examples only |
+| Domain | Sports performance and training management |
+| Role | Full-stack development, data engineering, testing and deployment support |
+| Technology | Python, Flask, SQLite, HTML, CSS and JavaScript |
+| Hosting | Railway |
+| Public access | Separate fictional-data demonstration; proprietary source remains private |
 
-## The problem
+## Explore the application
 
-Athlete testing involves repeated measurements, multiple testing sessions and comparisons across time. Spreadsheet-based workflows can make it difficult to consistently associate measurements with the correct athlete and session, maintain historical records and produce reliable performance comparisons.
+The live portfolio demo provides a way to inspect the application rather than simply read about it. Its public notice identifies the records as synthetic and states that saving, editing, imports, exports and account administration are disabled.
 
-The project focused on centralizing these workflows in a custom web application that supports structured data entry, analysis and reporting.
+| Workspace | What to explore |
+| --- | --- |
+| **Athlete management** | Athlete profiles, searchable directories and reusable profile categories |
+| **Testing workflows** | Exercise and test libraries, defined metrics, units and recording setup |
+| **Performance analysis** | Historical results, paired measurements and performance comparisons |
+| **Training management** | Training programs, scheduling and workout history |
+| **Reporting** | Athlete progress and performance reporting |
+| **Data quality** | Consistency of measurement identity, historical records and validation |
 
-## Product capabilities
+These are application capabilities; individual views may depend on the available synthetic records and public-demo restrictions.
 
-- Structured athlete profiles and testing records
-- Testing-session and historical performance tracking
-- Performance dashboards and reporting
-- Current-versus-previous performance comparisons
-- Left-versus-right measurement comparisons
-- Data validation and integrity checks
+[Open the fictional-data demonstration →](https://faketmx.up.railway.app/)
+
+## The engineering challenge
+
+Repeated testing introduces challenges that go beyond storing numbers in a database: preserving athlete identity across sessions, comparing compatible measurements, maintaining consistent units, and keeping historical results meaningful when test definitions evolve.
+
+The project translates these requirements into structured software workflows, helping centralize testing records, analysis and reporting.
 
 ## Engineering overview
 
-The following diagram presents a simplified conceptual workflow. It is not a production infrastructure diagram or database schema.
+The following is a conceptual representation, not the production database schema or deployment configuration.
 
 ```mermaid
 flowchart LR
-    A["Athlete testing records"] --> B["Web application"]
-    B --> C["Validation and organization"]
-    C --> D["Structured data storage"]
+    A["Athlete & testing records"] --> B["Web application"]
+    B --> C["Validation & organization"]
+    C --> D["Structured storage"]
     D --> E["Performance analysis"]
-    E --> F["Dashboards and reporting"]
-    F --> G["Review and feedback"]
+    D --> F["Training workflows"]
+    E --> G["Dashboards & reporting"]
+    F --> G
 ```
 
-The engineering work combines a Python/Flask backend, relational data storage in SQLite, and a browser-based interface built with HTML, CSS and JavaScript. Development involves translating client requirements into application features, debugging data and interface behavior, and maintaining the application through testing and deployment support.
+The application combines a Python/Flask backend, relational storage in SQLite and a browser-based interface. Development involves evolving data models, application logic and user interfaces together while maintaining consistency across testing and analysis workflows.
 
-## Data engineering and integrity
+## Data integrity and analysis
 
-A central challenge in a longitudinal testing application is ensuring that comparisons are based on the correct records. Values can be individually valid but still produce misleading results if they are associated with different sessions or measurement contexts.
+A central challenge in a longitudinal testing system is ensuring that calculations refer to the correct records. Valid individual values can produce misleading comparisons when associated with different athletes, sessions, units or measurement contexts.
 
-My work included organizing testing records, resolving data inconsistencies, implementing validation checks and improving the reliability of historical and paired comparisons.
+My work includes organizing testing data, investigating inconsistencies, implementing validation checks and improving the reliability of historical and paired comparisons.
 
-### Example: matching measurements to their testing session
+### Illustrative example — session-aware measurements
 
-The following fictional data illustrates why record identity matters. These are invented values and identifiers, not client or athlete data.
+The following values are invented solely to explain the engineering problem.
 
 | Athlete | Session | Left measurement | Right measurement |
 | --- | --- | ---: | ---: |
@@ -66,42 +85,33 @@ The following fictional data illustrates why record identity matters. These are 
 | Demo A | Session 02 | 44 | 45 |
 | Demo B | Session 01 | 36 | 38 |
 
-A valid paired comparison for Demo A in Session 02 uses the values **44 and 45**, rather than mixing a measurement from Session 01 with a measurement from Session 02.
+A paired comparison for Demo A in Session 02 should use **44 and 45**, not measurements drawn from different sessions. Preserving the identity and context of a record is essential for meaningful downstream analysis.
 
-This is an example of the kind of data-integrity problem that requires attention to record identity and regression testing, beyond simply presenting numbers in a dashboard.
+## Responsibilities
 
-## Software development and delivery
-
-My responsibilities span the software development lifecycle:
-
-| Area | Work |
+| Area | Contribution |
 | --- | --- |
-| Requirements | Translate direct client feedback and domain workflows into software features |
-| Backend | Develop application behavior and data-processing functionality |
-| Data | Organize structured records, validate inputs and investigate inconsistencies |
-| Frontend | Build browser-based interfaces for testing, analysis and reporting |
-| Quality | Debug defects, perform browser checks and regression testing |
-| Deployment | Support application deployments and ongoing maintenance |
+| Product development | Translate client requirements and feedback into application features |
+| Backend | Implement application behavior and data-processing functionality |
+| Data engineering | Organize records, validate inputs and investigate inconsistencies |
+| Frontend | Build browser interfaces for athlete testing, analysis and training |
+| Quality assurance | Debug defects, perform browser checks and regression testing |
+| Delivery | Support deployments, maintenance and iterative improvements |
 
-The project demonstrates the practical difference between building a standalone technical prototype and maintaining software around an external client's requirements.
+## Portfolio scope and data protection
 
-## What this project demonstrates
+The public repository is a documentation showcase, not an open-source release or an installation package.
 
-- Full-stack web application development
-- Relational data modeling and data quality
-- Applied analytics and historical comparisons
-- Debugging and regression testing
-- Direct client communication and iterative software development
-- Responsible handling of sensitive application data
-
-## Public disclosure boundary
-
-This case study deliberately excludes the production codebase, database contents, athlete identities and measurements, credentials, deployment configuration, internal business rules and proprietary algorithms. No production screenshots or client branding assets are included.
-
-No claims about quantified business impact, production usage levels or formal security certifications are made here. The public repository is not an installation package, a live client demo, or an open-source release of the application.
+- Production source code, real athlete records, credentials, private configuration, proprietary algorithms and internal business rules are excluded.
+- The linked demonstration is separate from the client-preview service and presents a fictional-data, read-only notice.
+- No production screenshots, quantified business impact claims or formal security certifications are included.
 
 ---
 
-**Developer:** [Lucas Matheson](https://github.com/mathesonlj16-eng) · [LinkedIn](https://www.linkedin.com/in/lucas-matheson-251521349/)
+<div align="center">
 
-*Independent commercial software development portfolio.*
+**Lucas Matheson** — Independent Software Developer
+
+[GitHub](https://github.com/mathesonlj16-eng) · [LinkedIn](https://www.linkedin.com/in/lucas-matheson-251521349/)
+
+</div>
